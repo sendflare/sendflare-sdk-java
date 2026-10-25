@@ -13,6 +13,7 @@ public class SendEmailReq {
     private List<String> cc;
     private List<String> bcc;
     private List<String> replyTo;
+    private List<SendAttachment> attachments;
 
     public SendEmailReq() {
     }
@@ -80,6 +81,13 @@ public class SendEmailReq {
 
     public void setReplyTo(List<String> replyTo) {
         this.replyTo = replyTo;
+    }
+    public List<SendAttachment> getAttachments() {
+        return attachments;
+    }
+
+    public void setAttachments(List<SendAttachment> attachments) {
+        this.attachments = attachments;
     }
 }
 

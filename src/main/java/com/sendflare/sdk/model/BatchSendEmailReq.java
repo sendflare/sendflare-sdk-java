@@ -14,6 +14,7 @@ public class BatchSendEmailReq {
     private List<String> cc;
     private List<String> bcc;
     private List<String> replyTo;
+    private List<SendAttachment> attachments;
 
     public BatchSendEmailReq() {
     }
@@ -57,6 +58,13 @@ public class BatchSendEmailReq {
 
     public void setBCC(List<String> bcc) {
         this.bcc = bcc;
+    }
+    public List<SendAttachment> getAttachments() {
+        return attachments;
+    }
+
+    public void setAttachments(List<SendAttachment> attachments) {
+        this.attachments = attachments;
     }
 }
 

@@ -259,3 +259,23 @@ mvn test
 
 [MIT](./LICENSE)
 
+
+## Attachments
+
+Single and batch email requests support an optional `attachments` list. Each attachment has `filename` and `content`, plus optional `contentType`, `contentId`, and `disposition`. Omit `disposition` for a normal attachment, or use `inline` and reference `contentId` from the HTML body (for example, `<img src="cid:logo">`).
+
+```java
+import com.sendflare.sdk.model.SendAttachment;
+import java.util.Arrays;
+import java.util.Base64;
+
+SendAttachment report = new SendAttachment("report.txt",
+        Base64.getEncoder().encodeToString("hello".getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+SendAttachment logo = new SendAttachment("logo.png", imageBase64);
+logo.setContentType("image/png");
+logo.setContentId("logo");
+logo.setDisposition("inline");
+req.setAttachments(Arrays.asList(report, logo));
+```
+
+`req` can be a `SendEmailReq` or `BatchSendEmailReq`. `content` must already be Base64, without a `data:` URL prefix.
