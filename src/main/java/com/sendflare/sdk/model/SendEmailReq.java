@@ -10,6 +10,7 @@ public class SendEmailReq {
     private String to;
     private String subject;
     private String body;
+    private String text;
     private List<String> cc;
     private List<String> bcc;
     private List<String> replyTo;
@@ -59,6 +60,16 @@ public class SendEmailReq {
     public void setBody(String body) {
         this.body = body;
     }
+
+    /** The plain text version of the message. */
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
     public List<String> getCC() {
         return cc;
     }

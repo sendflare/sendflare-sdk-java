@@ -165,6 +165,7 @@ Send an email.
   - `to` - Recipient email address
   - `subject` - Email subject
   - `body` - Email body content
+  - `text` - The plain text version of the message (optional)
 
 **Returns:** `SendEmailResp`
 
